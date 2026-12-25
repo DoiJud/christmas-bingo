@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8"><title>Bingo de Crăciun pentru alergători</title>
-<meta name="claude:search" content="Joc de bingo multiplayer în română pentru alergători, de Crăciun. Fiecare jucător intră cu un cod de șase caractere, primește un cartonaș de 4 pe 4 cu replici pe care le aude un alergător de sărbători și le bifează când le aude. Primul cu patru în linie câștigă. Arată ca un număr de concurs prins pe un pulover roșu tricotat. Christmas bingo for runners.">
+<meta name="claude:search" content="Multiplayer Christmas bingo for runners, in Romanian, English and German. Each player joins with a six-character code, gets a 4 by 4 card of things people say to runners over the holidays, and ticks each one when they hear it. First to four in a row wins. Looks like a race bib pinned to a red knitted jumper. Bingo de Crăciun pentru alergători, Weihnachtsbingo für Läufer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans+Condensed:wght@700&family=Sofia+Sans:wght@400;600;700&display=swap">
 <style>
@@ -30,18 +30,20 @@ input{width:100%;height:48px;border:2px solid var(--soft);border-radius:8px;back
 form h2{font-size:32px;margin-bottom:12px}form button{width:100%;margin-top:14px}form p{margin:0}
 #name-row{margin-bottom:22px}#code{text-transform:uppercase;letter-spacing:.12em}
 .err{color:#a30d24;font-weight:600;min-height:1.5em;margin:8px 0 0}
+#lang{display:block;width:auto;height:44px;margin:14px 0 0 auto;border:0;border-radius:8px;background:var(--deep);color:#fff;padding:0 10px;font-size:16px;font-weight:600}#top #lang{margin:0;display:inline-block}#lang option{background:#fff;color:#25060c}
 #rules{margin:26px 0 0;padding-left:20px;max-width:62ch}#rules li{margin:6px 0}
 </style>
 <section id="home">
-<h1>Bingo de Crăciun pentru alergători</h1>
-<p>„Alergi chiar și azi?” Bifează replicile pe care le auzi de sărbători. Primul cu patru în linie câștigă.</p>
+<select id="lang" aria-label="Limba, language, Sprache"><option value="ro">Română</option><option value="en">English</option><option value="de">Deutsch</option></select>
+<h1 data-t="title">Bingo de Crăciun pentru alergători</h1>
+<p data-t="intro">„Alergi chiar și azi?” Bifează replicile pe care le auzi de sărbători. Primul cu patru în linie câștigă.</p>
 <div class="bib">
-<div id="name-row"><label for="name">Numele tău</label><input id="name" maxlength="18" autocomplete="nickname"></div>
+<div id="name-row"><label for="name" data-t="name">Numele tău</label><input id="name" maxlength="18" autocomplete="nickname"></div>
 <div class="two">
-<form id="make"><h2>Începe o partidă</h2><p>Primești un cod pe care îl trimiți prietenilor.</p><button>Creează partida</button></form>
-<form id="join"><h2>Intră la un prieten</h2><label for="code">Codul partidei</label><input id="code" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Intră în joc</button></form>
+<form id="make"><h2 data-t="make">Începe o partidă</h2><p data-t="makeInfo">Primești un cod pe care îl trimiți prietenilor.</p><button data-t="makeBtn">Creează partida</button></form>
+<form id="join"><h2 data-t="join">Intră la un prieten</h2><label for="code" data-t="code">Codul partidei</label><input id="code" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false"><button data-t="joinBtn">Intră în joc</button></form>
 </div><p class="err" id="err" role="alert"></p></div>
-<ul id="rules"><li>Fiecare are alt cartonaș, cu 16 replici din 40.</li><li>Când cineva din familie sau dintre prieteni îți spune una, apasă pe ea. Ai greșit? Apasă din nou ca s-o debifezi.</li><li>Nu există cronometru. Patru în linie, pe orizontală, verticală sau diagonală, înseamnă bingo și partida se încheie pentru toți.</li></ul>
+<ul id="rules"><li data-t="r1">Fiecare are alt cartonaș, cu 16 replici din 40.</li><li data-t="r2">Când cineva din familie sau dintre prieteni îți spune una, apasă pe ea. Ai greșit? Apasă din nou ca s-o debifezi.</li><li data-t="r3">Nu există cronometru. Patru în linie, pe orizontală, verticală sau diagonală, înseamnă bingo și partida se încheie pentru toți.</li></ul>
 </section>
 <style>
 #game{padding-top:14px}
@@ -50,29 +52,74 @@ form h2{font-size:32px;margin-bottom:12px}form button{width:100%;margin-top:14px
 #cols{display:grid;gap:22px}@media(min-width:820px){#cols{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}}
 #ask{padding:2px 0 14px}#q{font-size:clamp(28px,7vw,44px)}#say{margin:4px 0 0;font-weight:600}
 #card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 -8px}
-#card button{min-height:clamp(98px,14vw,128px);padding:4px 3px;border-radius:6px;background:none;box-shadow:inset 0 0 0 2px var(--line);color:var(--ink);font:700 clamp(14px,3.9vw,19px)/1.1 "Sofia Sans Condensed","Arial Narrow",sans-serif;overflow-wrap:break-word}
+#card button{min-height:clamp(98px,14vw,128px);padding:4px 3px;border-radius:6px;background:none;box-shadow:inset 0 0 0 2px var(--line);color:var(--ink);font:700 clamp(14px,3.9vw,19px)/1.1 "Sofia Sans Condensed","Arial Narrow",sans-serif;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 #card button.on{background:var(--fir);color:#fff;box-shadow:none}#card button.win{box-shadow:inset 0 0 0 4px #fff,0 0 0 3px var(--fir)}
 #card button:disabled{cursor:default}#card button:disabled:not(.on){color:#8b6d73}
 #who{display:flex;justify-content:space-between;align-items:baseline;margin:0 34px 12px}#who .big{font-size:30px}
 #side h2{font-size:32px}#players{list-style:none;margin:8px 0;padding:0}
 #players li{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
 .mini{display:grid;grid-template-columns:repeat(4,7px);gap:2px}.mini i{height:7px;background:var(--line);border-radius:1px}.mini i.on{background:var(--fir)}
-#players span{overflow-wrap:anywhere}#players b{text-align:right}#live{color:var(--soft);font-size:15px;margin:8px 0 0}
+#players span{overflow-wrap:anywhere}#players b{text-align:right}#all{width:100%;margin-top:4px}#live{color:var(--soft);font-size:15px;margin:8px 0 0}
 #next{width:100%;margin:0 0 14px}#next.go{background:#fff;color:var(--ink)}
 </style>
 <section id="game" hidden>
-<div id="top"><span>Cod <b id="gc"></b></span><span><button id="copy">Copiază invitația</button> <button id="leave">Ieși</button></span></div>
+<div id="top"><span><span data-t="codeShort">Cod</span> <b id="gc"></b></span><span id="acts"><button data-t="copy" id="copy">Copiază invitația</button> <button data-t="leave" id="leave">Ieși</button></span></div>
 <div id="cols"><div>
 <div id="ask" role="status"><h1 id="q"></h1><p id="say"></p></div>
 <button id="next" class="go" hidden></button>
 <div class="bib"><div id="who"><span class="big" id="me"></span><span id="tally"></span></div><div id="card"></div></div>
 </div>
-<div class="bib" id="side"><h2>Jucători</h2><ol id="players"></ol><p id="live"></p></div></div>
+<div class="bib" id="side"><h2><span data-t="players">Jucători</span><span id="pn"></span></h2><ol id="players"></ol><button id="all" class="quiet" hidden></button><p id="live"></p></div></div>
 </section></main>
 <script>
 {
-/* replicile: textul se poate schimba, dar ordinea și numărul lor stabilesc cartonașele */
-const QA=["Alergi chiar și azi?","Fă o pauză, alergi prea mult!","Cât timp stai azi?","Acum meriți alergarea!","Iar pleci la alergat?","Nu ți-e frig afară?","Câți km ai azi?","Dar e Crăciunul!","O să răcești așa!","Nu te dor genunchii?","De cine fugi?","Te întorci până la masă?","Eu alerg doar după autobuz","Cât are maratonul ăsta?","Toate au 42 km?","Și ai câștigat?","Iar ți-ai luat pantofi?","Câte perechi de pantofi ai?","Alergi și pe ploaie?","Alergi și pe zăpadă?","La ce te gândești când alergi?","Nu te plictisești?","Ce zice ceasul?","Plătești ca să alergi?","Pentru ce te antrenezi acum?","Ia-l și pe unchiul cu tine!","Las-o pe mâine!","Ia-ți și tu o zi liberă!","Acum meriți un cozonac!","Asta e ultima cursă, nu?","La ce oră te-ai trezit?!","Și eu alergam în școală","Mâine vin și eu cu tine!","Ai alergat deja azi?","Unde e medalia?","Stai și tu locului!","Vin sarmalele și tu pleci?","Cu căciula asta alergi?","Nu e prea întuneric afară?","Iar vorbești de alergare?"];
+/* replicile [ro, en, de]: textul se poate schimba, dar ordinea și numărul lor stabilesc cartonașele */
+const QA=[
+["Alergi chiar și azi?", "You're running even today?", "Du läufst sogar heute?"],
+["Fă o pauză, alergi prea mult!", "Take a break, you run too much!", "Mach mal Pause, du läufst zu viel!"],
+["Cât timp stai azi?", "How long will you be out?", "Wie lange bist du heute weg?"],
+["Acum meriți alergarea!", "You've earned your run now!", "Jetzt hast du dir den Lauf verdient!"],
+["Iar pleci la alergat?", "Off running again?", "Gehst du schon wieder laufen?"],
+["Nu ți-e frig afară?", "Aren't you cold out there?", "Ist dir draußen nicht kalt?"],
+["Câți km ai azi?", "How many km today?", "Wie viele km heute?"],
+["Dar e Crăciunul!", "But it's Christmas!", "Aber es ist Weih\u00adnachten!"],
+["O să răcești așa!", "You'll catch a cold!", "Du erkältest dich noch!"],
+["Nu te dor genunchii?", "Don't your knees hurt?", "Tun dir die Knie nicht weh?"],
+["De cine fugi?", "Who are you running from?", "Vor wem läufst du weg?"],
+["Te întorci până la masă?", "Back in time for lunch?", "Bist du zum Essen zurück?"],
+["Eu alerg doar după autobuz", "I only run for the bus", "Ich renne nur zum Bus"],
+["Cât are maratonul ăsta?", "How long is this marathon?", "Wie lang ist dieser Marathon?"],
+["Toate au 42 km?", "Are they all 42 km?", "Sind die alle 42 km lang?"],
+["Și ai câștigat?", "So, did you win?", "Und, hast du gewonnen?"],
+["Iar ți-ai luat pantofi?", "New shoes again?", "Schon wieder neue Schuhe?"],
+["Câte perechi de pantofi ai?", "How many pairs do you own?", "Wie viele Paar Schuhe hast du?"],
+["Alergi și pe ploaie?", "You run in the rain too?", "Läufst du auch bei Regen?"],
+["Alergi și pe zăpadă?", "You run in the snow too?", "Läufst du auch bei Schnee?"],
+["La ce te gândești când alergi?", "What do you think about out there?", "Woran denkst du beim Laufen?"],
+["Nu te plictisești?", "Don't you get bored?", "Ist das nicht lang\u00adweilig?"],
+["Ce zice ceasul?", "What does your watch say?", "Was sagt deine Uhr?"],
+["Plătești ca să alergi?", "You pay to run?", "Du zahlst fürs Laufen?"],
+["Pentru ce te antrenezi acum?", "What are you training for now?", "Wofür trainierst du jetzt?"],
+["Ia-l și pe unchiul cu tine!", "Take your uncle with you!", "Nimm den Onkel mit!"],
+["Las-o pe mâine!", "Leave it till tomorrow!", "Mach das doch morgen!"],
+["Ia-ți și tu o zi liberă!", "Take a day off!", "Nimm dir mal einen Tag frei!"],
+["Acum meriți un cozonac!", "You've earned some cake!", "Jetzt hast du dir Stollen verdient!"],
+["Asta e ultima cursă, nu?", "That's your last race, right?", "Das war dein letztes Rennen, oder?"],
+["La ce oră te-ai trezit?!", "You got up when?!", "Wann bist du aufge\u00adstanden?!"],
+["Și eu alergam în școală", "I used to run at school", "Ich bin in der Schule auch gelaufen"],
+["Mâine vin și eu cu tine!", "I'll join you tomorrow!", "Morgen komme ich mit!"],
+["Ai alergat deja azi?", "Have you run already today?", "Warst du heute schon laufen?"],
+["Unde e medalia?", "Where's your medal?", "Wo ist die Medaille?"],
+["Stai și tu locului!", "Sit still for once!", "Bleib doch mal sitzen!"],
+["Vin sarmalele și tu pleci?", "Dinner's ready and you're leaving?", "Das Essen kommt und du gehst?"],
+["Cu căciula asta alergi?", "You run in that hat?", "Mit der Mütze läufst du?"],
+["Nu e prea întuneric afară?", "Isn't it too dark out?", "Ist es nicht zu dunkel?"],
+["Iar vorbești de alergare?", "Talking about running again?", "Redest du schon wieder vom Laufen?"]];
+const LANGS=["ro","en","de"],TX={
+ro:{"title": "Bingo de Crăciun pentru alergători", "intro": "„Alergi chiar și azi?” Bifează replicile pe care le auzi de sărbători. Primul cu patru în linie câștigă.", "name": "Numele tău", "make": "Începe o partidă", "makeInfo": "Primești un cod pe care îl trimiți prietenilor.", "makeBtn": "Creează partida", "join": "Intră la un prieten", "code": "Codul partidei", "joinBtn": "Intră în joc", "r1": "Fiecare are alt cartonaș, cu 16 replici din 40. Pot juca până la 50 de oameni, fiecare în limba lui.", "r2": "Când cineva din familie sau dintre prieteni îți spune una, apasă pe ea. Ai greșit? Apasă din nou ca s-o debifezi.", "r3": "Nu există cronometru. Patru în linie, pe orizontală, verticală sau diagonală, înseamnă bingo și partida se încheie pentru toți.", "codeShort": "Cod", "copy": "Copiază invitația", "copied": "Copiat", "send": "Trimite codul {0}", "leave": "Ieși", "players": "Jucători", "heard": "Ce ai auzit azi?", "tap": "Apasă pe replică atunci când ți-o spune cineva.", "youWon": "BINGO! Ai câștigat!", "won": "{0} a făcut bingo!", "first": "Primul loc e al tău.", "over": "Partida s-a încheiat.", "check": "Bingo! Se confirmă…", "of": "{0} din 16", "you": "(tu)", "conn": "Mă conectez…", "live": "Se actualizează live.", "alone": "Deocamdată nu mai e nimeni aici. Trimite codul {0} prietenilor.", "retry": "Se reface legătura… poate dura un minut.", "noLive": "Scorurile live nu sunt disponibile aici.", "full": "Partida e plină (50 de jucători). Creează alta.", "joinNew": "Intră în runda nouă", "startNew": "Începe o rundă nouă", "needName": "Scrie mai întâi numele tău.", "badCode": "Codul are 6 litere și cifre. Verifică-l cu prietenul tău.", "invite": "Hai la bingo de Crăciun pentru alergători! Cod: {0}", "all": "Arată toți cei {0} jucători", "less": "Arată mai puțini"},
+en:{"title": "Christmas bingo for runners", "intro": "“You're running even today?” Tick the things people say to you over the holidays. First to four in a row wins.", "name": "Your name", "make": "Start a game", "makeInfo": "You get a code to send to your friends.", "makeBtn": "Create game", "join": "Join a friend", "code": "Game code", "joinBtn": "Join game", "r1": "Everyone gets a different card, with 16 of 40 lines. Up to 50 people can play, each in their own language.", "r2": "When family or friends say one to you, tap it. Tapped by mistake? Tap again to clear it.", "r3": "There is no timer. Four in a row, column or diagonal is bingo, and the game ends for everyone.", "codeShort": "Code", "copy": "Copy invite", "copied": "Copied", "send": "Send the code {0}", "leave": "Leave", "players": "Players", "heard": "What did you hear today?", "tap": "Tap a line when somebody says it to you.", "youWon": "BINGO! You win!", "won": "{0} has bingo!", "first": "First place is yours.", "over": "The game is over.", "check": "Bingo! Confirming…", "of": "{0} of 16", "you": "(you)", "conn": "Connecting…", "live": "Updates live.", "alone": "Nobody else is here yet. Send the code {0} to your friends.", "retry": "Reconnecting… this can take a minute.", "noLive": "Live scores aren't available here.", "full": "This game is full (50 players). Create another one.", "joinNew": "Join the new round", "startNew": "Start a new round", "needName": "Enter your name first.", "badCode": "The code has 6 letters and digits. Check it with your friend.", "invite": "Join my Christmas bingo for runners! Code: {0}", "all": "Show all {0} players", "less": "Show fewer"},
+de:{"title": "Weihnachtsbingo für Läufer", "intro": "„Du läufst sogar heute?“ Hake die Sprüche ab, die du an den Feiertagen hörst. Wer zuerst vier in einer Reihe hat, gewinnt.", "name": "Dein Name", "make": "Spiel starten", "makeInfo": "Du bekommst einen Code für deine Freunde.", "makeBtn": "Spiel erstellen", "join": "Bei Freunden mitspielen", "code": "Spielcode", "joinBtn": "Mitspielen", "r1": "Alle haben eine andere Karte mit 16 von 40 Sprüchen. Bis zu 50 Leute können mitspielen, jeder in seiner Sprache.", "r2": "Wenn Familie oder Freunde einen Spruch zu dir sagen, tippe darauf. Vertippt? Noch einmal tippen, und er ist wieder frei.", "r3": "Es gibt keine Uhr. Vier waagerecht, senkrecht oder diagonal sind Bingo, und das Spiel ist für alle vorbei.", "codeShort": "Code", "copy": "Einladung kopieren", "copied": "Kopiert", "send": "Schick den Code {0}", "leave": "Verlassen", "players": "Mitspieler", "heard": "Was hast du heute gehört?", "tap": "Tippe auf einen Spruch, wenn ihn jemand zu dir sagt.", "youWon": "BINGO! Du hast gewonnen!", "won": "{0} hat Bingo!", "first": "Der erste Platz gehört dir.", "over": "Das Spiel ist vorbei.", "check": "Bingo! Wird bestätigt…", "of": "{0} von 16", "you": "(du)", "conn": "Verbinde…", "live": "Wird live aktualisiert.", "alone": "Noch ist niemand sonst hier. Schick den Code {0} an deine Freunde.", "retry": "Verbindung wird wiederhergestellt… das kann eine Minute dauern.", "noLive": "Live-Punkte sind hier nicht verfügbar.", "full": "Das Spiel ist voll (50 Mitspieler). Erstelle ein neues.", "joinNew": "Zur neuen Runde", "startNew": "Neue Runde starten", "needName": "Gib zuerst deinen Namen ein.", "badCode": "Der Code hat 6 Buchstaben und Ziffern. Frag noch mal nach.", "invite": "Spiel mit beim Weihnachtsbingo für Läufer! Code: {0}", "all": "Alle {0} Mitspieler zeigen", "less": "Weniger zeigen"}};
+let lang="ro";const tx=(k,v)=>TX[lang][k].replace("{0}",()=>v),say=q=>QA[q][LANGS.indexOf(lang)];
 const AB="23456789ABCDEFGHJKLMNPQRSTUVWXYZ",$=i=>document.getElementById(i);
 const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},put=(e,t)=>{if(e.textContent!==t)e.textContent=t};
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -82,7 +129,7 @@ const newCode=()=>Array.from({length:6},()=>AB[Math.floor(Math.random()*32)]).jo
 const clean=s=>{s=(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");return s.length===6&&[...s].every(c=>AB.includes(c))?s:null};
 const LINES=[];for(let i=0;i<4;i++)LINES.push([0,1,2,3].map(j=>i*4+j),[0,1,2,3].map(j=>j*4+i));LINES.push([0,5,10,15],[3,6,9,12]);
 const full=m=>LINES.filter(l=>l.every(i=>m>>i&1)),bits=m=>{let n=0;for(let i=0;i<16;i++)n+=m>>i&1;return n};
-const nm=p=>String(p.name||"Cineva").slice(0,18);
+const nm=p=>String(p.name||"?").slice(0,18);
 
 let T=null,G=null,S=null,room=null,stop=null,bad="";
 let pid=ls.get("bingo-pid");if(typeof pid!=="string"){pid=Math.random().toString(36).slice(2,12);ls.set("bingo-pid",pid)}
@@ -90,17 +137,19 @@ let pid=ls.get("bingo-pid");if(typeof pid!=="string"){pid=Math.random().toString
 /* serverul hotărăște cine a făcut primul bingo; pe claude.ai hotărăște ora bifării */
 async function connect(){
  if(window.claude?.use){const db=await claude.use("db").catch(()=>null);
-  if(!db){bad="Scorurile live nu sunt disponibile aici.";draw();return}
+  if(!db){bad="noLive";draw();return}
   T={watch:(c,f)=>db.collection("rooms/"+c+"/players").onSnapshot(s=>{const l=s.docs.map(d=>({...d.data(),id:d.id})),w=l.filter(p=>full(p.mask|0).length).sort((a,b)=>a.t-b.t)[0];
-    f({players:l,winner:w?{id:w.id,name:w.name}:null,next:l.map(p=>p.next).find(n=>clean(n))||null})},()=>{bad="Scorurile live nu sunt disponibile aici.";draw()}),
+    f({players:l,winner:w?{id:w.id,name:w.name}:null,next:l.map(p=>p.next).find(n=>clean(n))||null})},()=>{bad="noLive";draw()}),
    put:(c,o)=>db.doc("rooms/"+c+"/players/"+pid).set(o)}}
- else T={watch:(c,f)=>{let on=true;const go=async()=>{if(!on)return;try{const r=await fetch("api/rooms/"+c,{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();if(on){bad="";f(j)}}catch{if(on){bad="Se reface legătura… poate dura un minut.";draw()}}setTimeout(go,1500)};go();return()=>{on=false}},
-   put:async(c,o)=>{const r=await fetch("api/rooms/"+c+"/"+pid,{method:"PUT",body:JSON.stringify(o)});if(!r.ok)throw Error(r.status);return r.json()}};
+ else T={watch:(c,f)=>{let on=true,v=0,timer=0;const go=async()=>{clearTimeout(timer);if(!on||document.hidden)return;
+   try{const r=await fetch("api/rooms/"+c+"?v="+v,{cache:"no-store"});if(!r.ok)throw 0;const j=r.status===204?null:await r.json();if(on){if(bad==="retry"){bad="";draw()}if(j){v=j.v;f(j)}}}catch{if(on&&bad!=="full"){bad="retry";draw()}}
+   clearTimeout(timer);if(on)timer=setTimeout(go,2000)};document.addEventListener("visibilitychange",go);go();return()=>{on=false;clearTimeout(timer);document.removeEventListener("visibilitychange",go)}},
+   put:async(c,o)=>{const r=await fetch("api/rooms/"+c+"/"+pid,{method:"PUT",body:JSON.stringify(o)});if(r.status===429){bad="full";draw();return null}if(!r.ok)throw Error(r.status);if(bad==="full")bad="";return r.json()}};
  if(G)attach()}
 function attach(){stop?.();stop=null;if(!T)return;const c=G.code;stop=T.watch(c,r=>got(c,r));send()}
 function got(c,r){if(!G||G.code!==c||!Array.isArray(r?.players))return;room=r;
  if(r.winner&&!S.winner){S.winner={id:r.winner.id,name:nm(r.winner)};save()}
- if(!busy&&!r.players.some(p=>p.id===pid))send();
+ if(!busy&&bad!=="full"&&!r.players.some(p=>p.id===pid))send();
  draw()}
 let busy=false,again=false;
 async function send(){if(!T||!G)return;if(busy){again=true;return}busy=true;const c=G.code;let ok=true;
@@ -111,28 +160,34 @@ const save=()=>ls.set("replici-"+G.code,S);
 function open(code,name){stop?.();stop=null;room=null;bad="";G={code};G.card=mix(QA.keys(),code+pid).slice(0,16);
  S=ls.get("replici-"+code)||{mask:0};S.name=name;save();ls.set("bingo-name",name);
  try{history.replaceState(null,"","#"+code)}catch{location.hash=code}
- $("home").hidden=true;$("game").hidden=false;put($("gc"),code);put($("me"),name);
- $("card").replaceChildren(...G.card.map((q,i)=>{const b=E("button","",QA[q]);b.type="button";b.onclick=()=>tap(i);return b}));
+ $("home").hidden=true;$("game").hidden=false;$("acts").append(" ",$("lang"));put($("gc"),code);put($("me"),name);
+ $("card").replaceChildren(...G.card.map((q,i)=>{const b=E("button","",say(q));b.type="button";b.onclick=()=>tap(i);return b}));
  attach();draw();scrollTo(0,0)}
-function leave(){stop?.();stop=null;G=S=room=null;try{history.replaceState(null,"","#")}catch{}$("code").value="";$("game").hidden=true;$("home").hidden=false}
+function leave(){stop?.();stop=null;G=S=room=null;try{history.replaceState(null,"","#")}catch{}$("code").value="";$("game").hidden=true;$("home").hidden=false;$("home").prepend($("lang"))}
 function tap(i){if(S.winner||full(S.mask).length)return;S.mask^=1<<i;if(full(S.mask).length)S.t=Date.now();save();draw();send()}
 
 function draw(){if(!G)return;const w=S.winner,mine=full(S.mask),win=new Set(mine.flat()),done=!!w||mine.length>0;
- put($("q"),w?(w.id===pid?"BINGO! Ai câștigat!":w.name+" a făcut bingo!"):mine.length?"Bingo! Se confirmă…":"Ce ai auzit azi?");
- put($("say"),w?(w.id===pid?"Primul loc e al tău.":"Partida s-a încheiat."):mine.length?"":"Apasă pe replică atunci când ți-o spune cineva.");
+ put($("q"),w?(w.id===pid?tx("youWon"):tx("won",w.name)):mine.length?tx("check"):tx("heard"));
+ put($("say"),w?(w.id===pid?tx("first"):tx("over")):mine.length?"":tx("tap"));
  [...$("card").children].forEach((b,i)=>{const on=!!(S.mask>>i&1);b.className=(on?"on":"")+(win.has(i)&&(!w||w.id===pid)?" win":"");b.disabled=done;b.setAttribute("aria-pressed",on)});
- put($("tally"),bits(S.mask)+" din 16");
- const l=[{id:pid,name:S.name,mask:S.mask},...(room?.players||[]).filter(p=>p.id!==pid)].slice(0,60).map(p=>({...p,mask:p.mask|0,n:bits(p.mask|0),w:w?.id===p.id})).sort((a,b)=>b.w-a.w||b.n-a.n);
- const sig=JSON.stringify([l,!!w]);if(sig!==G.sig){G.sig=sig;$("players").replaceChildren(...l.map(p=>{const li=E("li"),m=E("div","mini");for(let i=0;i<16;i++)m.append(E("i",p.mask>>i&1?"on":""));
-  li.append(m,E("span","",nm(p)+(p.id===pid?" (tu)":"")),E("b","",p.w?"Bingo!":p.n+" din 16"));return li}))}
- put($("live"),bad||(!room?"Mă conectez…":l.length>1?"Se actualizează live.":"Deocamdată ești singur aici. Trimite codul "+G.code+" prietenilor."));
- const nx=clean(room?.next),from=nx&&nx!==G.code;$("next").hidden=!w;put($("next"),from?"Intră în runda nouă":"Începe o rundă nouă")}
+ put($("tally"),tx("of",bits(S.mask)));
+ const l=[{id:pid,name:S.name,mask:S.mask},...(room?.players||[]).filter(p=>p.id!==pid)].slice(0,50).map(p=>({...p,mask:p.mask|0,n:bits(p.mask|0),w:w?.id===p.id})).sort((a,b)=>b.w-a.w||b.n-a.n),many=l.length>12,show=many&&!G.all?l.filter((p,i)=>i<10||p.id===pid):l;
+ const sig=JSON.stringify([show,!!w,lang]);if(sig!==G.sig){G.sig=sig;$("players").replaceChildren(...show.map(p=>{const li=E("li"),m=E("div","mini");for(let i=0;i<16;i++)m.append(E("i",p.mask>>i&1?"on":""));
+  li.append(m,E("span","",nm(p)+(p.id===pid?" "+tx("you"):"")),E("b","",p.w?"Bingo!":tx("of",p.n)));return li}))}
+ $("all").hidden=!many;put($("all"),G.all?tx("less"):tx("all",l.length));put($("pn"),l.length>1?" ("+l.length+")":"");
+ put($("live"),bad?tx(bad):!room?tx("conn"):l.length>1?tx("live"):tx("alone",G.code));
+ const nx=clean(room?.next),from=nx&&nx!==G.code;$("next").hidden=!w;put($("next"),from?tx("joinNew"):tx("startNew"))}
 $("next").onclick=async()=>{const n=S.name,c=G.code;let nx=clean(room?.next);if(!nx){nx=S.next=newCode();save();try{const r=await T.put(c,{name:n,mask:S.mask,t:S.t||null,next:nx});nx=clean(r?.next)||nx}catch{}}if(G?.code===c)open(nx,n)};
-$("copy").onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText("Hai la bingo de Crăciun pentru alergători! Cod: "+G.code+(window.claude?"":"\n"+location.origin+location.pathname+"#"+G.code));b.textContent="Copiat"}catch{b.textContent="Trimite codul "+G.code}setTimeout(()=>b.textContent="Copiază invitația",1800)};
+$("copy").onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(tx("invite",G.code)+(window.claude?"":"\n"+location.origin+location.pathname+"#"+G.code));b.textContent=tx("copied")}catch{b.textContent=tx("send",G.code)}setTimeout(()=>b.textContent=tx("copy"),1800)};
 $("leave").onclick=leave;
-const who=()=>{const n=$("name").value.trim();put($("err"),n?"":"Scrie mai întâi numele tău.");if(!n)$("name").focus();return n};
+$("all").onclick=()=>{G.all=!G.all;draw()};
+function setLang(l){lang=LANGS.includes(l)?l:"en";document.documentElement.lang=lang;$("lang").value=lang;document.title=TX[lang].title;
+ for(const e of document.querySelectorAll("[data-t]"))put(e,tx(e.dataset.t));put($("err"),"");
+ if(G){[...$("card").children].forEach((b,i)=>put(b,say(G.card[i])));draw()}}
+$("lang").onchange=e=>{setLang(e.target.value);ls.set("bingo-lang",lang)};
+const who=()=>{const n=$("name").value.trim();put($("err"),n?"":tx("needName"));if(!n)$("name").focus();return n};
 $("make").onsubmit=e=>{e.preventDefault();const n=who();if(n)open(newCode(),n)};
-$("join").onsubmit=e=>{e.preventDefault();const n=who();if(!n)return;const c=clean($("code").value);if(!c){put($("err"),"Codul are 6 litere și cifre. Verifică-l cu prietenul tău.");return}open(c,n)};
+$("join").onsubmit=e=>{e.preventDefault();const n=who();if(!n)return;const c=clean($("code").value);if(!c){put($("err"),tx("badCode"));return}open(c,n)};
 
 /* knitted band */
 const spr={run:[".....WWW....","....WRRRW...","....SSS.....","....SSS.....","...WWWW.....","..WWWWWW.W..",".W.WWWW.W...",".W.WWWW.....","...GGGG.....","...GGGGG....","..GG..GG....",".GG...GG....","GG....WW....","W..........."],
@@ -147,8 +202,8 @@ grid.forEach((r,y)=>r.forEach((c,x)=>px(x,y,c)));
 $("knit").style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w*s} ${h*s}" width="${w*s}" height="${h*s}">${out}</svg>`)}")`;
 
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({name:$("name").value,code:$("code").value,g:G&&G.code,S,pid}));
-const boot=d=>{d=d||{};$("name").value=d.name||ls.get("bingo-name")||"";if(d.code)$("code").value=d.code;if(d.pid)pid=d.pid;
+hot?.snapshot?.(()=>({lang,name:$("name").value,code:$("code").value,g:G&&G.code,S,pid}));
+const boot=d=>{d=d||{};setLang(d.lang||ls.get("bingo-lang")||(navigator.language||"en").slice(0,2).toLowerCase());$("name").value=d.name||ls.get("bingo-name")||"";if(d.code)$("code").value=d.code;if(d.pid)pid=d.pid;
  const h=clean(d.g||location.hash.slice(1));
  if(h){const s=d.g?d.S:ls.get("replici-"+h);if(s&&typeof s.mask==="number"){if(d.g)ls.set("replici-"+h,s);open(h,s.name)}else $("code").value=h}
  connect()};
