@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Runners' Christmas bingo</title>
+<meta name="claude:search" content="A multiplayer Christmas bingo game for runners. Each player joins with a six-character game code, gets their own 4 by 4 card of answers, and taps the right square when a running or Christmas question is called. Looks like a race bib pinned to a red knitted jumper. Also a trivia quiz or party game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans+Condensed:wght@700&family=Sofia+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--wool:light-dark(#b5152d,#5c0b19);--deep:light-dark(#8e0c20,#40060f);--bib:light-dark(#fff,#efebec);--ink:#25060c;--soft:#6f4a51;--line:#e3d3d6;--fir:#0b5a3c;--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--wool);color:var(--on);font:16px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{min-height:46px;border:0;border-radius:8px;padding:8px 18px;font-weight:700;cursor:pointer;background:var(--fir);color:#fff}
+button.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+:focus-visible{outline:3px solid #ffd9df;outline-offset:2px}.bib :focus-visible{outline-color:var(--fir)}
+main{max-width:1040px;margin:auto;padding:0 16px 40px}
+.bib{position:relative;background:var(--bib);color:var(--ink);border-radius:10px;padding:26px 18px 20px;box-shadow:0 7px 0 var(--deep)}
+.bib::before,.bib::after{content:"";position:absolute;top:9px;width:26px;height:7px;border:2px solid #8c8387;border-radius:6px;transform:rotate(-8deg)}
+.bib::before{left:14px}.bib::after{right:14px;transform:rotate(8deg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>#knit{height:clamp(120px,24vw,190px);background:var(--deep) center/auto 100% repeat-x}@media(max-width:819px){#knit:has(+main #game:not([hidden])){height:64px}}</style>
+<div id="knit" role="img" aria-label="Knitted pattern of runners in Santa hats, fir trees and snowflakes"></div>
+<main>
+<style>
+#home h1{font-size:clamp(42px,9vw,68px);margin:22px 0 6px}#home>p{margin:0 0 20px;font-size:18px;max-width:56ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 32px}
+label{display:block;font-weight:600;margin:0 0 4px}
+input,select{width:100%;height:48px;border:2px solid var(--soft);border-radius:8px;background:#fff;color:var(--ink);padding:0 12px;font-size:17px}
+form h2{font-size:32px;margin-bottom:12px}form button{width:100%;margin-top:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#name-row{margin-bottom:22px}#code{text-transform:uppercase;letter-spacing:.12em}
+.err{color:#a30d24;font-weight:600;min-height:1.5em;margin:8px 0 0}
+#rules{margin:26px 0 0;padding-left:20px;max-width:62ch}#rules li{margin:6px 0}
+</style>
+<section id="home">
+<h1>Runners' Christmas bingo</h1>
+<p>Everyone gets the same questions and a different card. First to four in a row wins.</p>
+<div class="bib">
+<div id="name-row"><label for="name">Your name</label><input id="name" maxlength="18" autocomplete="nickname"></div>
+<div class="two">
+<form id="make"><h2>Start a game</h2>
+<div class="pair"><div><label for="wait">Starts in</label><select id="wait"><option value="1">1 minute</option><option value="3" selected>3 minutes</option><option value="10">10 minutes</option><option value="30">30 minutes</option></select></div>
+<div><label for="pace">Each question</label><select id="pace"><option value="0">15 seconds</option><option value="1" selected>25 seconds</option><option value="2">40 seconds</option></select></div></div>
+<button>Create game</button><button type="button" class="quiet" id="solo">Practise alone now</button></form>
+<form id="join"><h2>Join a friend</h2><label for="code">Game code</label><input id="code" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false">
+<button>Join game</button><p class="err" id="err" role="alert"></p></form>
+</div></div>
+<ul id="rules"><li>30 questions are called, about running and about Christmas. 16 of the answers are on your card.</li><li>Tap the answer before time runs out. One tap per question, so a wrong one costs you that call.</li><li>Four in a row, column or diagonal is bingo. The game carries on so others can fill their cards.</li></ul>
+</section>
+<style>
+#game{padding-top:14px}
+#top{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}
+#top b{font-size:22px;letter-spacing:.1em}#top button{background:var(--deep);min-height:44px;padding:6px 14px}
+#cols{display:grid;gap:22px}@media(min-width:820px){#cols{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}}
+#ask{min-height:118px;padding:2px 0 12px}#q{font-size:clamp(27px,6.6vw,40px)}#meta{margin:0 0 4px;font-weight:600}
+#bar{height:8px;background:var(--deep);border-radius:4px;overflow:hidden;margin-bottom:12px}#bar i{display:block;height:100%;width:0;background:#fff}
+#say{min-height:1.5em;margin:6px 0 0;font-weight:600}
+#card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#card button{aspect-ratio:1;padding:2px;border-radius:6px;background:none;box-shadow:inset 0 0 0 2px var(--line);color:var(--ink);font:700 clamp(14px,3.9vw,20px)/1.08 "Sofia Sans Condensed","Arial Narrow",sans-serif}
+#card button.on{background:var(--fir);color:#fff;box-shadow:none}#card button.win{box-shadow:inset 0 0 0 4px #fff,0 0 0 3px var(--fir)}
+#card button.gone{color:#8b6d73;text-decoration:line-through;background:#f3eaec;box-shadow:none}
+#card button.bad{background:#b5152d;color:#fff}
+#card button.was{box-shadow:inset 0 0 0 4px var(--fir)}
+#who{display:flex;justify-content:space-between;align-items:baseline;margin:0 34px 12px}#who .big{font-size:30px}
+#side h2{font-size:32px}#players{list-style:none;margin:8px 0;padding:0}
+#players li{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.mini{display:grid;grid-template-columns:repeat(4,7px);gap:2px}.mini i{height:7px;background:var(--line);border-radius:1px}.mini i.on{background:var(--fir)}
+#players span{overflow-wrap:anywhere}#players b{text-align:right}#live{color:var(--soft);font-size:15px;margin:8px 0 14px}
+#side button{width:100%;margin-top:8px}
+</style>
+<section id="game" hidden>
+<div id="top"><span>Game code <b id="gc"></b></span><span><button id="copy">Copy invite</button> <button id="leave">Leave</button></span></div>
+<div id="cols"><div>
+<div id="ask"><p id="meta"></p><h1 id="q"></h1><p id="say" role="status"></p></div>
+<div id="bar"><i></i></div>
+<div class="bib"><div id="who"><span class="big" id="me"></span><span id="tally"></span></div><div id="card"></div></div>
+</div>
+<div class="bib" id="side"><h2>Players</h2><ol id="players"></ol><p id="live">Connecting live scores…</p>
+<button id="next" hidden></button><button id="result" class="quiet">Copy my result</button></div>
+</div></section>
+</main>
+<script>
+{
+const QA=[
+["How long is a marathon?","42.195 km"],["How long is a half marathon?","21.0975 km"],
+["Who ran a marathon distance in under two hours in Vienna in 2019?","Eliud Kipchoge"],
+["Which city hosted the first modern Olympic marathon, in 1896?","Athens"],
+["Which New Year's Eve race fills the streets of São Paulo?","São Silvestre"],
+["What are short, relaxed accelerations at the end of an easy run called?","Strides"],
+["Which Swedish word for a training run means “speed play”?","Fartlek"],
+["What do marathoners call running out of fuel around km 30?","Hitting the wall"],
+["What is cutting back training just before a race called?","Taper"],
+["What is the word for your steps per minute?","Cadence"],
+["What is the height difference between a shoe's heel and forefoot?","Heel drop"],
+["Which free, timed 5 km event happens in parks on Saturday mornings?","parkrun"],
+["Which city's marathon climbs Heartbreak Hill?","Boston"],
+["Which city's marathon crosses five boroughs and ends in Central Park?","New York"],
+["Which marathon runs through the Brandenburg Gate just before the finish?","Berlin"],
+["Which city's marathon finishes on The Mall?","London"],
+["Which city's marathon finishes at the Opera House?","Sydney"],
+["Who carries a flag or balloon with a target time in a race?","Pacer"],
+["What is running the second half faster than the first?","Negative split"],
+["What comes in a small sachet and gets squeezed down mid-race?","Energy gel"],
+["Which tendon joins the calf to the heel?","Achilles"],
+["Which band of tissue down the outer thigh often irritates runners' knees?","IT band"],
+["Who won the 1960 Olympic marathon barefoot in Rome?","Abebe Bikila"],
+["Who wore bib 261 at the 1967 Boston Marathon?","Kathrine Switzer"],
+["What is eating lots of pasta and rice before a marathon called?","Carb loading"],
+["How many laps of a 400 m track make 10,000 m?","25 laps"],
+["Which track race has barriers and a water jump?","Steeple- chase"],
+["What are the stiff plates in racing super shoes usually made of?","Carbon fibre"],
+["Which satellite system tells your watch how far you ran?","GPS"],
+["What checks that an easy run is easy: can you still hold a conversation?","Talk test"],
+["What do you pull over your shoes to grip an icy path?","Micro- spikes"],
+["What lights your way on a dark December run?","Headlamp"],
+["What is a fun run where everyone wears a red suit and white beard?","Santa run"],
+["What is running every single day without a break called?","Run streak"],
+["What do you call the layer worn next to the skin on a cold run?","Base layer"],
+["Which of Santa's reindeer sounds most like a sprinter?","Dasher"],
+["Which reindeer has a red nose?","Rudolph"],
+["How many reindeer pull the sleigh, counting the red-nosed one?","Nine"],
+["Which reindeer's name comes from the German word for lightning?","Blitzen"],
+["Which plant do people kiss under at Christmas?","Mistletoe"],
+["In which country did the Christmas tree tradition begin?","Germany"],
+["Which sugar-dusted fruit loaf is Dresden famous for?","Stollen"],
+["Which hot spiced drink warms up a German Christmas market?","Glühwein"],
+["Which tall, sweet Christmas bread comes from Milan?","Panettone"],
+["Which sweet braided bread, often with walnuts, is baked for a Romanian Christmas?","Cozonac"],
+["Which Tchaikovsky ballet is set on Christmas Eve?","The Nut- cracker"],
+["Which London square gets a Christmas tree from Norway every year?","Trafalgar Square"],
+["Which carol was first sung in Oberndorf, Austria, in 1818?","Silent Night"],
+["Who is the miser in Dickens's A Christmas Carol?","Scrooge"],
+["Which town in Finnish Lapland calls itself Santa's official home?","Rovaniemi"],
+["What has 24 little doors?","Advent calendar"],
+["How many gifts are given in total over the twelve days of Christmas?","364 gifts"],
+["Which horned figure walks with St Nicholas in the Alps?","Krampus"],
+["Gold, frankincense and what else did the wise men bring?","Myrrh"],
+["What is 26 December called in Britain?","Boxing Day"],
+["Which red-leaved Christmas plant comes from Mexico?","Poinsettia"],
+["What does a snowman usually have for a nose?","Carrot"]];
+const ROUNDS=30,REVEAL=5,PACE=[15,25,40],AB="23456789ABCDEFGHJKLMNPQRSTUVWXYZ",M=2**20,SLOT=1e4;
+const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const put=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let skew=0;const now=()=>Date.now()+skew;
+const ans=q=>QA[q][1].replace("- ","");
+/* seeded shuffles: every phone works out the same questions from the code alone */
+function rng(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function mix(a,s){a=[...a];const r=rng(s);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* six characters hold the start time, the pace and a seed */
+function encode(start,pace){let v=(((start/SLOT)%M)*4+pace)*256+Math.floor(Math.random()*256),s="";for(let i=0;i<6;i++){s=AB[v%32]+s;v=Math.floor(v/32)}return s}
+function decode(s){s=(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(s.length!==6)return null;let v=0;for(const c of s){const i=AB.indexOf(c);if(i<0)return null;v=v*32+i}
+ const pace=PACE[Math.floor(v/256)%4],slot=Math.floor(v/1024),cur=Math.floor(now()/SLOT);if(!pace)return null;let d=((slot-cur)%M+M)%M;if(d>M/2)d-=M;
+ const start=(cur+d)*SLOT;return start>now()+864e5||start+ROUNDS*pace*1e3<now()-432e5?null:{code:s,start,pace}}
+const LINES=[];for(let i=0;i<4;i++){LINES.push([0,1,2,3].map(j=>i*4+j),[0,1,2,3].map(j=>j*4+i))}LINES.push([0,5,10,15],[3,6,9,12]);
+
+let T=null,tried=false,G=null,S=null,others=[],stop=null,writeOK=true;
+let pid=ls.get("bingo-pid");if(typeof pid!=="string"){pid=Math.random().toString(36).slice(2,12);ls.set("bingo-pid",pid)}
+
+/* live scores: Claude's shared storage on claude.ai, or the small server elsewhere */
+async function connect(){
+ if(window.claude?.use){const db=await claude.use("db").catch(()=>null);if(db)T={
+  watch:(c,f,bad)=>db.collection("rooms/"+c+"/players").onSnapshot(s=>f(s.docs.map(d=>({...d.data(),id:d.id}))),bad),
+  put:(c,o)=>db.doc("rooms/"+c+"/players/"+pid).set(o)}}
+ else{try{const r=await fetch("api/time");if(r.ok){const sync=j=>{if(j.now)skew=j.now-Date.now()};sync(await r.json());
+  const url=c=>"api/rooms/"+c;T={
+  watch:(c,f)=>{let on=true;const go=async()=>{if(!on)return;try{const x=await fetch(url(c));if(x.ok&&on)f((await x.json()).players)}catch{}setTimeout(go,1500)};go();return()=>{on=false}},
+  put:async(c,o)=>{const x=await fetch(url(c)+"/"+pid,{method:"PUT",body:JSON.stringify(o)});if(!x.ok)throw Error(x.status)}}}}catch{}}
+ tried=true;if(G)attach()}
+function attach(){stop?.();stop=null;if(!T){players();return}const c=G.code;
+ stop=T.watch(c,l=>{if(!G||G.code!==c)return;const had=new Set(others.filter(p=>p.t!=null).map(p=>p.id)),first=!G.seen;G.seen=true;
+  others=l.filter(p=>p&&p.id!==pid&&typeof p.name==="string").slice(0,60);
+  for(const p of others)if(!first&&typeof p.t==="number"&&!had.has(p.id))G.news=p.name.slice(0,18)+" has bingo!";players()},()=>{T=null;players()});send()}
+let busy=false,again=false;
+async function send(){if(!T||!G)return;if(busy){again=true;return}busy=true;
+ try{await T.put(G.code,pub());writeOK=true}catch{writeOK=false}
+ busy=false;players();if(again){again=false;send()}}
+const pub=()=>({name:S.name,mask:G.card.reduce((m,q,i)=>S.on.includes(i)?m|1<<i:m,0),miss:Object.keys(S.bad).length,call:S.call??null,t:S.t??null,next:S.next??null});
+
+function open(g,name){stop?.();stop=null;others=[];writeOK=true;G=g;
+ G.qs=mix(QA.keys(),g.code).slice(0,ROUNDS);G.card=mix(G.qs,g.code+pid).slice(0,16);G.last=null;
+ S=ls.get("bingo-"+g.code)||{on:[],bad:{}};S.name=name;save();ls.set("bingo-name",name);
+ try{history.replaceState(null,"","#"+g.code)}catch{location.hash=g.code}
+ $("home").hidden=true;$("game").hidden=false;put($("gc"),g.code);put($("me"),name);
+ $("card").replaceChildren(...G.card.map((q,i)=>{const b=E("button","",QA[q][1].replace("- ","\u00ad"));b.type="button";b.onclick=()=>tap(i);return b}));
+ if(tried)attach();players();tick();scrollTo(0,0)}
+function save(){ls.set("bingo-"+G.code,S)}
+function leave(){stop?.();stop=null;G=null;S=null;others=[];try{history.replaceState(null,"","#")}catch{}$("game").hidden=true;$("home").hidden=false}
+
+function phase(){const s=(now()-G.start)/1e3;if(s<0)return{k:"wait",s:-s};const i=Math.floor(s/G.pace);if(i>=ROUNDS)return{k:"end",i:ROUNDS};
+ const u=s-i*G.pace,o=G.pace-REVEAL;return u<o?{k:"ask",i,left:o-u,f:1-u/o}:{k:"show",i,left:G.pace-u,f:0}}
+function tap(c){const p=phase();if(S.on.includes(c))return;
+ if(p.k!=="ask"){G.tip=p.k==="wait"?"The first question hasn't been called yet.":"";tick();return}
+ if(p.i in S.bad){return}
+ if(G.card[c]===G.qs[p.i]){S.on.push(c);if(S.t==null&&LINES.some(l=>l.every(x=>S.on.includes(x)))){S.call=p.i+1;S.t=Math.round(now()-G.start)}}
+ else S.bad[p.i]=c;
+ save();G.last=null;tick();send()}
+function tick(){if(!G)return;const p=phase(),q=p.i<ROUNDS?G.qs[p.i]:null,at=G.card.indexOf(q),hit=at>=0&&S.on.includes(at);
+ $("bar").firstElementChild.style.width=(p.f||0)*100+"%";
+ let say=G.news||"";
+ if(p.k==="wait"){const s=Math.ceil(p.s);put($("meta"),"Study your card. The first question comes in");put($("q"),Math.floor(s/60)+":"+String(s%60).padStart(2,"0"));say=G.tip||say}
+ else if(p.k==="end"){const r=rank(),w=r[0];put($("meta"),"All "+ROUNDS+" questions called");put($("q"),r.length>1?(w.me?"You win!":w.name+" wins!"):S.t!=null?"Bingo on question "+S.call:"No bingo this time");say=S.on.length+" of 16 squares found."}
+ else{put($("meta"),"Question "+(p.i+1)+" of "+ROUNDS+(p.k==="ask"?", "+Math.ceil(p.left)+" s left":""));
+  put($("q"),p.k==="ask"?QA[q][0]:ans(q));
+  if(p.k==="ask")say=hit?(S.call===p.i+1?"Bingo! Four in a row.":"Yes! That square is yours."):p.i in S.bad?"Not that one. Wait for the next question.":say;
+  else say=hit?(S.call===p.i+1?"Bingo! Four in a row.":"You got it."):at>=0?"It was on your card.":"It wasn't on your card."}
+ put($("say"),say);
+ const key=p.k+p.i;if(key===G.last)return;if(G.last&&p.k==="ask"){G.news="";G.tip=""}G.last=key;
+ const past=new Set(G.qs.slice(0,p.k==="wait"?0:p.k==="show"?p.i+1:p.i)),win=new Set(LINES.filter(l=>l.every(x=>S.on.includes(x))).flat());
+ [...$("card").children].forEach((b,i)=>{const on=S.on.includes(i),gone=!on&&past.has(G.card[i]);
+  b.className=(on?"on":gone?"gone":"")+(win.has(i)?" win":"")+(p.k==="show"&&i===at?" was":"")+((p.k==="ask"||p.k==="show")&&S.bad[p.i]===i&&!gone?" bad":"");
+  b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",ans(G.card[i])+(on?", found":gone?", missed":""))});
+ put($("tally"),S.on.length+" of 16");players()}
+const bits=m=>{let n=0;for(let i=0;i<16;i++)n+=m>>i&1;return n};
+function rank(){return[{...pub(),me:true},...others].map(p=>({...p,name:p.name.slice(0,18),mask:p.mask|0,miss:+p.miss||0,t:typeof p.t==="number"?p.t:null,n:bits(p.mask|0)}))
+ .sort((a,b)=>(a.t??1e12)-(b.t??1e12)||b.n-a.n||a.miss-b.miss)}
+function players(){if(!G)return;$("players").replaceChildren(...rank().map(p=>{const li=E("li"),m=E("div","mini");for(let i=0;i<16;i++)m.append(E("i",p.mask>>i&1?"on":""));
+  li.append(m,E("span","",p.name+(p.me?" (you)":"")),E("b","",p.t!=null?"Bingo, question "+(+p.call||"?"):p.n+" of 16"));return li}));
+ put($("live"),!tried?"Connecting live scores…":!T?"Live scores aren't available here. The game still runs in step on every phone with this code; swap results at the end.":!writeOK?"Your score can't be shared from this account, so others won't see you here. Ask the host for edit access.":others.length?"Scores update live.":"Waiting for others to join with code "+G.code+".");
+ const nx=others.find(p=>typeof p.next==="string"&&decode(p.next)&&p.next!==G.code),ended=phase().k==="end";
+ $("next").hidden=!ended;if(ended){put($("next"),nx?"Join "+nx.name.slice(0,18)+"'s next round":"Start another round");$("next").onclick=()=>{
+  const g=nx?decode(nx.next):decode(encode(Math.ceil((now()+6e4)/SLOT)*SLOT,PACE.indexOf(G.pace))),n=S.name;
+  if(!nx){S.next=g.code;save();const c=G.code,o=pub();T?.put(c,o).catch(()=>{})}open(g,n)}}}
+async function copy(b,t){const was=b.dataset.t||=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent="Copied"}catch{b.textContent="Couldn't copy"}setTimeout(()=>b.textContent=was,1800)}
+$("copy").onclick=e=>{const at=new Date(G.start).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});copy(e.target,"Runners' Christmas bingo at "+at+". Game code: "+G.code+(window.claude?"":"\n"+location.origin+location.pathname+"#"+G.code))};
+$("result").onclick=e=>copy(e.target,S.name+": "+(S.t!=null?"bingo on question "+S.call+", ":"")+S.on.length+" of 16 squares, "+Object.keys(S.bad).length+" wrong. Game "+G.code);
+$("leave").onclick=leave;
+const who=()=>{const n=$("name").value.trim();put($("err"),n?"":"Enter your name first.");if(!n)$("name").focus();return n};
+const make=(ms,p)=>{const n=who();if(n)open(decode(encode(Math.ceil((now()+ms)/SLOT)*SLOT,p)),n)};
+$("make").onsubmit=e=>{e.preventDefault();make($("wait").value*6e4,+$("pace").value)};
+$("solo").onclick=()=>make(3e3,+$("pace").value);
+$("join").onsubmit=e=>{e.preventDefault();const n=who();if(!n)return;const g=decode($("code").value);if(!g){put($("err"),"No current game has that code. Check it with your friend.");return}open(g,n)};
+
+/* knitted band */
+const spr={run:[".....WWW....","....WRRRW...","....SSS.....","....SSS.....","...WWWW.....","..WWWWWW.W..",".W.WWWW.W...",".W.WWWW.....","...GGGG.....","...GGGGG....","..GG..GG....",".GG...GG....","GG....WW....","W..........."],
+tree:["....W....","....G....","...GGG...","...GGG...","..GGGGG..","...GGG...","..GGGGG..",".GGGWGGG.","..GGGGG..",".GGGGGGG.","GGWGGGWGG","....S....","....S....","....S...."],
+flake:["...W...",".W.W.W.","..WWW..","WWWWWWW","..WWW..",".W.W.W.","...W..."]};
+const C={W:"#fff",R:"#e8324b",G:"#2f9468",S:"#f0c3a4"},w=52,h=22,s=8;let out="";
+const px=(x,y,c)=>out+=`<path d="M${x*s} ${y*s}l4 4 4-4v5l-4 4-4-4z" fill="${c}"/>`;
+const grid=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>y===0||y===h-1?((x+y)%2?"#fff":"#a81a30"):y===1||y===h-2?(x%4<2?"#fff":"#a81a30"):"#a81a30"));
+const place=(k,x0,y0)=>spr[k].forEach((r,y)=>[...r].forEach((c,x)=>{if(C[c])grid[y0+y][x0+x]=C[c]}));
+place("run",2,4);place("tree",16,4);place("flake",27,4);place("run",35,4);place("flake",45,11);
+grid.forEach((r,y)=>r.forEach((c,x)=>px(x,y,c)));
+$("knit").style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w*s} ${h*s}" width="${w*s}" height="${h*s}">${out}</svg>`)}")`;
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({name:$("name").value,code:$("code").value,g:G&&G.code,S,pid}));
+const boot=d=>{d=d||{};$("name").value=d.name||ls.get("bingo-name")||"";if(d.code)$("code").value=d.code;if(d.pid)pid=d.pid;
+ const h=decode(d.g||location.hash.slice(1));
+ if(h){const old=d.g?d.S:ls.get("bingo-"+h.code);if(old){if(d.g)ls.set("bingo-"+h.code,old);open(h,old.name)}else $("code").value=h.code}
+ connect()};
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+addEventListener("hashchange",()=>{const g=decode(location.hash.slice(1));if(g&&g.code!==G?.code){if(G)leave();$("code").value=g.code}});
+setInterval(tick,200);
+}
+</script></body></html>
